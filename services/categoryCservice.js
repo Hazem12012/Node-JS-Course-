@@ -4,8 +4,18 @@ const asyncHandler = require("express-async-handler");
 
 // get list of categorys
 const getCategorys = async (req, res) => {
-  const categorysList = await CategoryModel.find({});
-  res.status(200).send({ message: "success", categorysList });
+  const page = req.query.page;
+  const limit = req.query.limit;
+  const skip = (page - 1) * limit;
+  const categorysList = await CategoryModel.find({}).skip(skip).limit(limit);
+  res.status(200).send({
+    message: "success",
+    results: categorysList.length,
+    totalItems: await CategoryModel.countDocuments(),
+    page,
+    limit,
+    categorysList,
+  });
 };
 
 // create category
