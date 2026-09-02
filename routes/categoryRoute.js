@@ -1,7 +1,8 @@
 const express = require("express");
-const getCategorys = require("../services/categoryCservice.js").getCategorys;
-const createCategory =
-  require("../services/categoryCservice.js").createCategory;
+const {
+  getCategorys,
+  createCategory,
+} = require("../services/categoryCservice");
 
 const router = express.Router();
 

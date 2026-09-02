@@ -10,6 +10,12 @@ const caterogySchema = new mongoose.Schema(
       minlength: [3, "min length is 3"],
       maxlength: [30, "max length is 30"],
     },
+    type: {
+      type: String,
+      required: [true, "name category is required"],
+      minlength: [3, "min length is 3"],
+      maxlength: [6, "max length is 6"],
+    },
     slug: {
       type: String,
       lowercase: true,
