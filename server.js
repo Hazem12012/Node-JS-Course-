@@ -1,4 +1,3 @@
-
 const express = require("express");
 const dotenv = require("dotenv");
 const morgan = require("morgan");
@@ -27,7 +26,7 @@ if (process.env.NODE_ENV === "dev") {
 
 // routes
 
-app.use("/", categoryRoute);
+app.use("/api/v1", categoryRoute);
 
 const PORT = process.env.PORT;
 app.listen(PORT, () => {
