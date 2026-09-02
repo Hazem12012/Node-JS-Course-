@@ -1,0 +1,24 @@
+const mongoose = require("mongoose");
+
+// Create schema
+const caterogySchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: [true, "name category is required"],
+      unique: [true, "name category is already exists"],
+      minlength: [3, "min length is 3"],
+      maxlength: [30, "max length is 30"],
+    },
+    slug: {
+      type: String,
+      lowercase: true,
+    },
+    image: String,
+  },
+  { timestamps: true },
+);
+
+const CategoryModel = mongoose.model("Category", caterogySchema);
+
+module.exports = CategoryModel;
