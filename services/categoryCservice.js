@@ -21,6 +21,10 @@ const getCategorys = async (req, res) => {
 // get list of categorys by id
 const getCategorysById = async (req, res) => {
   const category = await CategoryModel.findById(req.params.id);
+  // Handle case where the ID does not exist
+  if (!category) {
+    return res.status(404).send({ message: "Category not found" });
+  }
   res.status(200).send({
     message: "success",
     category,
@@ -55,12 +59,20 @@ const updateCategory = asyncHandler(async (req, res) => {
     { new: true },
   );
 
+  // Handle case where the ID does not exist
+  if (!category) {
+    return res.status(404).send({ message: "Category not found" });
+  }
   res.status(201).send({ message: "Category updated successfully", category });
 });
 
 // Delete Category
 const deleteCategory = asyncHandler(async (req, res) => {
   const category = await CategoryModel.findByIdAndDelete(req.params.id);
+  // Handle case where the ID does not exist
+  if (!category) {
+    return res.status(404).send({ message: "Category not found" });
+  }
   res.status(200).send({ message: "Category deleted successfully", category });
 });
 
