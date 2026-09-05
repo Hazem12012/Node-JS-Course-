@@ -1,6 +1,7 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const morgan = require("morgan");
+const ApiError = require("./utils/ApiError");
 
 // load env variables
 dotenv.config();
@@ -10,8 +11,6 @@ const categoryRoute = require("./routes/categoryRoute.js");
 const dbConnection = require("./config/database.js");
 
 dbConnection();
-
-// route
 
 // express app
 const app = express();
@@ -27,14 +26,21 @@ if (process.env.NODE_ENV === "dev") {
 // routes
 app.use("/api/v1", categoryRoute);
 
-// global error handling
-app.use((error, req, res, next) => {
-  res.status(500).json({ message: error.message });
+app.use("/", (req, res, next) => {
+  next(new ApiError(`Cant find : ${req.originalUrl}`, 404));
 });
 
-app.use("/", (req, res, next) => {
-  const err = new Error(`Cant find : ${req.originalUrl}`);
-  next(res.status(404).json({ message: err.message }));
+// global error handling
+app.use((err, req, res, next) => {
+  err.statusCode = err.statusCode || 500;
+  err.status = err.status || "error";
+
+  res.status(err.statusCode).json({
+    status: err.status,
+    error: err,
+    message: err.message,
+    stack: err.stack,
+  });
 });
 
 const PORT = process.env.PORT;
