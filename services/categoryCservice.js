@@ -3,7 +3,7 @@ const slugify = require("slugify");
 const asyncHandler = require("express-async-handler");
 
 // get list of categorys
-const getCategorys = async (req, res) => {
+const getCategorys = asyncHandler(async (req, res) => {
   const page = parseInt(req.query.page) || 1;
   const limit = parseInt(req.query.limit) || 10;
   const skip = (page - 1) * limit;
@@ -16,10 +16,10 @@ const getCategorys = async (req, res) => {
     limit,
     categorysList,
   });
-};
+});
 
 // get list of categorys by id
-const getCategorysById = async (req, res) => {
+const getCategorysById = asyncHandler(async (req, res) => {
   const category = await CategoryModel.findById(req.params.id);
   // Handle case where the ID does not exist
   if (!category) {
@@ -29,7 +29,7 @@ const getCategorysById = async (req, res) => {
     message: "success",
     category,
   });
-};
+});
 
 // create category
 const createCategory = asyncHandler(async (req, res) => {

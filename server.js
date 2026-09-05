@@ -25,8 +25,17 @@ if (process.env.NODE_ENV === "dev") {
 }
 
 // routes
-
 app.use("/api/v1", categoryRoute);
+
+// global error handling
+app.use((error, req, res, next) => {
+  res.status(500).json({ message: error.message });
+});
+
+app.use("/", (req, res, next) => {
+  const err = new Error(`Cant find : ${req.originalUrl}`);
+  next(res.status(404).json({ message: err.message }));
+});
 
 const PORT = process.env.PORT;
 app.listen(PORT, () => {
