@@ -39,7 +39,7 @@ const server = app.listen(PORT, () => {
   console.log(`Server running successfully on PORT ${PORT}`);
 });
 
-// Unhandled Rejection (Out Side Express).
+// Unhandled Rejection (Outside Express).
 
 process.on("unhandledRejection", (err) => {
   console.error(`UnhandledRejection : ${err.name} | ${err.message}`);

@@ -1,4 +1,5 @@
 const express = require("express");
+const { param, body } = require("express-validator");
 const {
   getCategorys,
   createCategory,
@@ -7,14 +8,20 @@ const {
   deleteCategory,
 } = require("../services/categoryCservice");
 
+const {
+  getCategoryByIdValidator,
+  deleteCategoryValidator,
+  updateCategoryValidator,
+  createCategoryValidator,
+} = require("../utils/validators/categoryValidator");
+
 const router = express.Router();
 
 // Routs
-router.get("/categorys", (req, res, next) => getCategorys(req, res, next));
-router.get("/category/:id", (req, res, next) => getCategorysById(req, res, next));
-router.post("/category/create", (req, res, next) => createCategory(req, res, next));
-router.put("/category/update/:id", (req, res, next) => updateCategory(req, res, next));
-router.delete("/category/delete/:id", (req, res, next) => deleteCategory(req, res, next));
-
+router.get("/categorys", getCategorys);
+router.get("/category/:id", getCategoryByIdValidator, getCategorysById);
+router.post("/category/create", createCategoryValidator, createCategory);
+router.put("/category/update/:id", updateCategoryValidator, updateCategory);
+router.delete("/category/delete/:id", deleteCategoryValidator, deleteCategory);
 
 module.exports = router;
