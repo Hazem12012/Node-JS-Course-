@@ -2,6 +2,7 @@ const express = require("express");
 const dotenv = require("dotenv");
 const morgan = require("morgan");
 const ApiError = require("./utils/ApiError");
+const globalError = require("./middleware/errorMiddleware");
 
 // load env variables
 dotenv.config();
@@ -31,19 +32,19 @@ app.use("/", (req, res, next) => {
 });
 
 // global error handling
-app.use((err, req, res, next) => {
-  err.statusCode = err.statusCode || 500;
-  err.status = err.status || "error";
-
-  res.status(err.statusCode).json({
-    status: err.status,
-    error: err,
-    message: err.message,
-    stack: err.stack,
-  });
-});
+app.use(globalError);
 
 const PORT = process.env.PORT;
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Server running successfully on PORT ${PORT}`);
+});
+
+// Unhandled Rejection (Out Side Express).
+
+process.on("unhandledRejection", (err) => {
+  console.error(`UnhandledRejection : ${err.name} | ${err.message}`);
+  server.close(() => {
+    console.log("App terminated...");
+    process.exit(1);
+  });
 });

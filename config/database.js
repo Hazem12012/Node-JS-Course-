@@ -6,12 +6,12 @@ const dbConnection = () => {
     // @ts-ignore
     .connect(process.env.DB_CONNECTION_STRING)
     .then((conn) => {
-      console.error(`Database connected : ${conn.connection.host}`);
+      console.log(`Database connected : ${conn.connection.host}`);
     })
-    .catch((err) => {
-      console.log(`Error: ${err}`);
-      process.exit(1);
-    });
+    // .catch((err) => {
+    //   console.error(`Error DB: ${err}`);
+    //   process.exit(1);
+    // });
 };
 
 module.exports = dbConnection;
