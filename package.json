@@ -8,7 +8,9 @@
   "main": "server.js",
   "scripts": {
     "dev": "nodemon server.js",
-    "prod": "cross-env NODE_ENV=prod nodemon server.js"
+    "prod": "cross-env NODE_ENV=prod nodemon server.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
@@ -21,6 +23,7 @@
     "slugify": "^1.6.9"
   },
   "devDependencies": {
-    "cross-env": "^10.1.0"
+    "cross-env": "^10.1.0",
+    "eslint": "^8.57.0"
   }
 }
