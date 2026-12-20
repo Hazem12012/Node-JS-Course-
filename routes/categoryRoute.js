@@ -6,7 +6,7 @@ const {
   getCategorysById,
   updateCategory,
   deleteCategory,
-} = require("../services/categoryCservice");
+} = require("../services/categoryService");
 
 const {
   getCategoryByIdValidator,

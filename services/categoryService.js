@@ -1,7 +1,7 @@
-const CategoryModel = require("../models/categoryModel.js");
 const slugify = require("slugify");
 const asyncHandler = require("express-async-handler");
-const ApiError = require("../utils/ApiError");
+const CategoryModel = require("../models/categoryModel.js");
+const ApiError = require("../utils/ApiError.js");
 
 // get list of categorys
 const getCategorys = asyncHandler(async (req, res, next) => {
@@ -17,9 +17,9 @@ const getCategorys = asyncHandler(async (req, res, next) => {
     message: "success",
     results: categorysList.length,
     totalItems: await CategoryModel.countDocuments(),
+    categorysList,
     page,
     limit,
-    categorysList,
   });
 });
 
@@ -67,13 +67,13 @@ const updateCategory = asyncHandler(async (req, res, next) => {
       name,
       type,
     },
-    { new: true },
+    { new: true }
   );
 
   // Handle case where the ID does not exist
   if (!category) {
     return next(
-      new ApiError(`Category not found by id :${req.params.id}`, 404),
+      new ApiError(`Category not found by id :${req.params.id}`, 404)
     );
   }
 
@@ -86,7 +86,7 @@ const deleteCategory = asyncHandler(async (req, res, next) => {
   // Handle case where the ID does not exist
   if (!category) {
     return next(
-      new ApiError(`Category not found by id :${req.params.id}`, 404),
+      new ApiError(`Category not found by id :${req.params.id}`, 404)
     );
   }
   res.status(200).send({ message: "Category deleted successfully", category });
